@@ -1,0 +1,22 @@
+name: ci
+
+# Runs on every push and pull request: builds the project and runs clippy. This is what gives
+# the repo its green "passing" badge — separate from release.yml, which only runs on tags.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: cargo build
+        run: cargo build --release --verbose
+      - name: cargo clippy
+        run: cargo clippy --all-targets -- -D warnings

@@ -1,0 +1,29 @@
+name: publish-crate
+
+# Publishes to crates.io on the same tag push that triggers the binary release. Uses crates.io
+# Trusted Publishing (OIDC) — no long-lived CARGO_REGISTRY_TOKEN secret is stored in this repo.
+#
+# One-time setup required before this works (see README.md "Releasing a new version"):
+#   1. `cargo publish` the very first version manually from your own machine — Trusted
+#      Publishing cannot create a brand-new crate, only publish subsequent versions.
+#   2. On crates.io, go to this crate's settings -> Trusted Publishing, and add a GitHub
+#      publisher pointing at this repository and this workflow file name.
+on:
+  push:
+    tags:
+      - "v[0-9]+.*"
+
+permissions:
+  id-token: write # required for crates.io's OIDC trusted-publishing exchange
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: rust-lang/crates-io-auth-action@v1
+        id: auth
+      - run: cargo publish
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
