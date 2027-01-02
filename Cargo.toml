@@ -2,6 +2,18 @@
 name = "rsc-boundary"
 version = "0.1.0"
 edition = "2024"
+description = "Static analyzer that catches Next.js App Router Server/Client Component boundary mistakes before your build or runtime does"
+license = "MIT"
+repository = "https://github.com/lifeofcapo/rsc-boundary"
+homepage = "https://github.com/lifeofcapo/rsc-boundary"
+readme = "README.md"
+keywords = ["nextjs", "react", "linter", "static-analysis", "rsc"]
+categories = ["development-tools", "command-line-utilities"]
+authors = ["lifeofcapo"]
+rust-version = "1.85"
+# Keep the published crate to just the source + license/readme crates.io needs — the demo GIF
+# and its generator script belong in the GitHub repo, not in every `cargo install` download.
+exclude = ["demo.gif", "scripts/"]
 
 [dependencies]
 anyhow = "1.0.105"
